@@ -5,7 +5,7 @@ import { Button } from '../components/ui.jsx';
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem('colmadoapp_theme') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('colmadoapp_theme') || 'light');
 
   useEffect(() => {
     document.documentElement.classList.toggle('light', theme === 'light');

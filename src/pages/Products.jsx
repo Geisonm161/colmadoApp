@@ -88,7 +88,7 @@ export function Products() {
         {filtered.slice(0, 6).map((product) => <ProductCard key={product.id} product={product} />)}
       </div>
 
-      <Table rows={loading ? [] : filtered} columns={[
+      <Table loading={loading} rows={filtered} columns={[
         { key: 'code', label: 'Código', render: (row) => <Badge>{row.code}</Badge> },
         { key: 'name', label: 'Producto', render: (row) => <span className="flex items-center gap-2"><Package size={16} className="text-primary" />{row.name}</span> },
         { key: 'category', label: 'Categoría', render: (row) => <Badge variant="violet">{row.category}</Badge> },
@@ -127,13 +127,13 @@ function ProductCard({ product }) {
 }
 
 function MiniMetric({ label, value }) {
-  return <div className="rounded-md border border-white/10 bg-white/[0.03] p-2"><p className="text-xs text-muted-foreground">{label}</p><p className="font-semibold">{value}</p></div>;
+  return <div className="rounded-md border border-border/70 bg-secondary/50 p-2"><p className="text-xs text-muted-foreground">{label}</p><p className="font-semibold">{value}</p></div>;
 }
 
 function StockBar({ product }) {
   const percentage = Math.min(100, Math.max(4, (product.stock / Math.max(product.minStock * 3, 1)) * 100));
   const danger = product.stock <= product.minStock;
-  return <div className="h-2 overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${danger ? 'bg-red-400' : 'bg-primary'}`} style={{ width: `${percentage}%` }} /></div>;
+  return <div className="h-2 overflow-hidden rounded-full bg-secondary"><div className={`h-full rounded-full ${danger ? 'bg-red-400' : 'bg-primary'}`} style={{ width: `${percentage}%` }} /></div>;
 }
 
 function StockPill({ product }) {

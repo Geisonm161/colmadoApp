@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Banknote, CreditCard, PackagePlus, ReceiptText, Search, ShoppingCart, WalletCards } from 'lucide-react';
-import { Badge, Button, Card, PageHeader, Status, Table } from '../components/ui.jsx';
+import { Badge, Button, Card, LoadingState, PageHeader, Status, Table } from '../components/ui.jsx';
 import { api } from '../services/api.js';
 import { money } from '../utils/format.js';
+import { printSaleInvoice } from '../utils/invoice.js';
 
 export function NewSale() {
   const [products, setProducts] = useState([]);
@@ -11,8 +12,10 @@ export function NewSale() {
   const [paymentMethod, setPaymentMethod] = useState('CASH');
   const [paidAmount, setPaidAmount] = useState('');
   const [message, setMessage] = useState('');
+  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [processing, setProcessing] = useState(false);
 
-  useEffect(() => { api('/products').then(setProducts); }, []);
+  useEffect(() => { api('/products').then(setProducts).finally(() => setLoadingProducts(false)); }, []);
   const total = useMemo(() => cart.reduce((sum, item) => sum + Number(item.salePrice) * item.quantity, 0), [cart]);
   const filtered = products.filter((p) => `${p.name} ${p.code}`.toLowerCase().includes(query.toLowerCase())).slice(0, 8);
 
@@ -26,14 +29,18 @@ export function NewSale() {
 
   async function confirm() {
     setMessage('');
+    setProcessing(true);
     try {
-      await api('/sales', { method: 'POST', body: { paymentMethod, paidAmount, items: cart.map((item) => ({ productId: item.id, quantity: item.quantity })) } });
+      const sale = await api('/sales', { method: 'POST', body: { paymentMethod, paidAmount, items: cart.map((item) => ({ productId: item.id, quantity: item.quantity })) } });
       setCart([]);
       setPaidAmount('');
-      setMessage('Venta registrada correctamente');
-      setProducts(await api('/products'));
+      setMessage('Venta registrada correctamente. Factura generada.');
+      printSaleInvoice(sale);
+      api('/products').then(setProducts).catch(() => {});
     } catch (err) {
       setMessage(err.message);
+    } finally {
+      setProcessing(false);
     }
   }
 
@@ -47,10 +54,10 @@ export function NewSale() {
             <input placeholder="Ej. arroz, leche, ARROZ-001" value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
           <div className="mt-3 grid gap-2">
-            {filtered.map((product) => (
-              <button key={product.id} onClick={() => add(product)} className="group flex items-center justify-between rounded-md border border-white/10 bg-white/[0.03] px-3 py-3 text-left transition hover:border-primary/40 hover:bg-primary/10">
+            {loadingProducts ? <LoadingState compact label="Cargando productos..." /> : filtered.map((product) => (
+              <button key={product.id} onClick={() => add(product)} className="group flex items-center justify-between rounded-md border border-border/70 bg-card/70 px-3 py-3 text-left transition hover:border-primary/40 hover:bg-primary/10">
                 <span className="flex items-center gap-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-md border border-white/10 bg-black/30 text-primary group-hover:shadow-glow"><PackagePlus size={17} /></span>
+                  <span className="grid h-9 w-9 place-items-center rounded-md border border-border/70 bg-secondary/70 text-primary"><PackagePlus size={17} /></span>
                   <span>{product.name}<small className="block text-muted-foreground">{product.code} · Stock {product.stock}</small></span>
                 </span>
                 <b className="text-primary">{money(product.salePrice)}</b>
@@ -69,17 +76,17 @@ export function NewSale() {
           <div className="mt-4 grid gap-3">
             <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
               {[['CASH', 'Efectivo', Banknote], ['CARD', 'Tarjeta', CreditCard], ['TRANSFER', 'Transferencia', WalletCards], ['OTHER', 'Otro', ReceiptText]].map(([value, label, Icon]) => (
-                <button key={value} type="button" onClick={() => setPaymentMethod(value)} className={`flex items-center justify-center gap-2 rounded-md border px-2 py-2 text-xs transition ${paymentMethod === value ? 'border-primary/50 bg-primary/15 text-primary shadow-glow' : 'border-white/10 bg-white/[0.03] text-muted-foreground hover:text-foreground'}`}>
+                <button key={value} type="button" onClick={() => setPaymentMethod(value)} className={`flex items-center justify-center gap-2 rounded-md border px-2 py-2 text-xs transition ${paymentMethod === value ? 'border-primary/50 bg-primary/15 text-primary shadow-md shadow-primary/10' : 'border-border/70 bg-card/70 text-muted-foreground hover:text-foreground'}`}>
                   <Icon size={15} /> {label}
                 </button>
               ))}
             </div>
             <input type="number" placeholder="Monto recibido" value={paidAmount} onChange={(e) => setPaidAmount(e.target.value)} />
-            <div className="rounded-lg border border-white/10 bg-black/25 p-3">
+            <div className="rounded-lg border border-border/70 bg-secondary/60 p-3">
               <div className="flex items-center justify-between text-lg font-semibold"><span>Total</span><span className="text-primary">{money(total)}</span></div>
               <div className="mt-1 flex items-center justify-between text-sm text-muted-foreground"><span>Cambio</span><span>{money(Math.max(Number(paidAmount || 0) - total, 0))}</span></div>
             </div>
-            <Button disabled={!cart.length} onClick={confirm}><Badge>Confirmar</Badge> Procesar venta</Button>
+            <Button disabled={!cart.length || processing} loading={processing} onClick={confirm}><Badge>Confirmar</Badge> Procesar venta</Button>
           </div>
         </Card>
       </div>

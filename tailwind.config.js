@@ -35,22 +35,17 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))'
         },
-        ink: '#f8fafc',
-        neon: '#00f5d4',
-        violet: '#a78bfa'
+        ink: '#fff9ec',
+        violet: '#dc2626'
       },
       boxShadow: {
-        glow: '0 0 32px rgba(0, 245, 212, 0.22)',
-        violet: '0 0 34px rgba(167, 139, 250, 0.22)'
+        glow: '0 12px 28px rgba(29, 78, 216, 0.14)',
+        violet: '0 12px 30px rgba(220, 38, 38, 0.14)'
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-8px)' }
-        },
-        scan: {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(100%)' }
         },
         pulseGlow: {
           '0%, 100%': { opacity: 0.45 },
@@ -59,7 +54,6 @@ export default {
       },
       animation: {
         float: 'float 5s ease-in-out infinite',
-        scan: 'scan 4s linear infinite',
         pulseGlow: 'pulseGlow 2.6s ease-in-out infinite'
       }
     }

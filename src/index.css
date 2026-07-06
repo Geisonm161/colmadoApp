@@ -4,47 +4,47 @@
 
 @layer base {
   :root {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
-    --card: 222 32% 8%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 32% 8%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 172 100% 48%;
-    --primary-foreground: 222 47% 5%;
-    --secondary: 232 20% 16%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 230 18% 14%;
-    --muted-foreground: 215 20% 68%;
-    --accent: 258 90% 74%;
-    --accent-foreground: 222 47% 5%;
-    --destructive: 0 84% 60%;
+    --background: 42 56% 96%;
+    --foreground: 219 34% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 219 34% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 219 34% 16%;
+    --primary: 214 76% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 37 74% 90%;
+    --secondary-foreground: 219 34% 16%;
+    --muted: 42 34% 90%;
+    --muted-foreground: 218 16% 42%;
+    --accent: 2 70% 54%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 74% 52%;
     --destructive-foreground: 210 40% 98%;
-    --border: 222 22% 18%;
-    --input: 222 22% 18%;
-    --ring: 172 100% 48%;
+    --border: 38 28% 82%;
+    --input: 38 28% 82%;
+    --ring: 214 76% 38%;
   }
 
-  .light {
-    --background: 187 72% 91%;
-    --foreground: 224 48% 12%;
-    --card: 184 65% 92%;
-    --card-foreground: 222 47% 8%;
-    --popover: 184 65% 92%;
-    --popover-foreground: 222 47% 8%;
-    --primary: 172 91% 35%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 222 82% 94%;
-    --secondary-foreground: 222 47% 8%;
-    --muted: 194 44% 84%;
-    --muted-foreground: 220 28% 35%;
-    --accent: 252 81% 62%;
+  .dark {
+    --background: 222 28% 5%;
+    --foreground: 40 34% 94%;
+    --card: 220 24% 8%;
+    --card-foreground: 40 34% 94%;
+    --popover: 220 24% 8%;
+    --popover-foreground: 40 34% 94%;
+    --primary: 210 86% 62%;
+    --primary-foreground: 222 28% 5%;
+    --secondary: 222 18% 14%;
+    --secondary-foreground: 40 34% 94%;
+    --muted: 222 16% 16%;
+    --muted-foreground: 40 12% 68%;
+    --accent: 0 72% 62%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 75% 50%;
+    --destructive: 0 74% 58%;
     --destructive-foreground: 0 0% 100%;
-    --border: 188 38% 70%;
-    --input: 188 38% 70%;
-    --ring: 172 91% 35%;
+    --border: 222 14% 20%;
+    --input: 222 14% 20%;
+    --ring: 210 86% 62%;
   }
 
   * {
@@ -56,19 +56,16 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 10% 10%, rgba(0, 245, 212, 0.14), transparent 28%),
-    radial-gradient(circle at 90% 0%, rgba(167, 139, 250, 0.16), transparent 30%),
-    linear-gradient(135deg, #030711 0%, #060816 48%, #020617 100%);
+    linear-gradient(135deg, rgba(29, 78, 216, 0.08) 0%, transparent 36%),
+    linear-gradient(160deg, #fff9ec 0%, #f7efe1 48%, #f1f7ff 100%);
   color: hsl(var(--foreground));
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.light body {
+.dark body {
   background:
-    radial-gradient(circle at 10% 8%, rgba(20, 184, 166, 0.32), transparent 30%),
-    radial-gradient(circle at 88% 0%, rgba(99, 102, 241, 0.26), transparent 34%),
-    radial-gradient(circle at 70% 100%, rgba(14, 165, 233, 0.22), transparent 34%),
-    linear-gradient(135deg, #d7fbf4 0%, #dce7ff 48%, #dff6ff 100%);
+    linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, transparent 36%),
+    linear-gradient(160deg, #050608 0%, #0b0d12 50%, #101010 100%);
 }
 
 input,
@@ -82,23 +79,30 @@ button {
 }
 
 select option {
-  background: #070b16;
-  color: #f8fafc;
+  background: #fff9ec;
+  color: #172033;
 }
 
-.light select option {
-  background: #ffffff;
-  color: #0f172a;
+.dark select option {
+  background: #0b0d12;
+  color: #f7efe1;
 }
 
-.light input,
-.light select,
-.light textarea {
-  background: rgba(255, 255, 255, 0.58);
-  color: #102033;
-  border-color: rgba(20, 123, 116, 0.32);
+input,
+select,
+textarea {
+  background: rgba(255, 255, 255, 0.78);
+  color: #172033;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background: rgba(13, 15, 20, 0.82);
+  color: #f7efe1;
+  border-color: rgba(75, 85, 99, 0.7);
 }
 
 ::selection {
-  background: rgba(0, 245, 212, 0.28);
+  background: rgba(239, 68, 68, 0.22);
 }

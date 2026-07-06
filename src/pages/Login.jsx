@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CircuitBoard, LockKeyhole, Mail, ShieldCheck, Sparkles } from 'lucide-react';
+import { LockKeyhole, Mail, ShieldCheck, Store } from 'lucide-react';
 import { Button, Card, Status } from '../components/ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -24,16 +24,15 @@ export function Login() {
 
   return (
     <div className="relative grid min-h-screen place-items-center overflow-hidden bg-background p-4">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:42px_42px]" />
-      <div className="pointer-events-none absolute left-1/2 top-10 h-56 w-56 -translate-x-1/2 animate-float rounded-full bg-primary/20 blur-3xl" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-accent to-primary" />
       <Card className="w-full max-w-md animate-in fade-in zoom-in-95 duration-500">
         <div className="mb-6 flex items-center gap-3">
-          <div className="grid h-12 w-12 place-items-center rounded-lg border border-primary/35 bg-primary/10 text-primary shadow-glow">
-            <CircuitBoard size={25} />
+          <div className="grid h-12 w-12 place-items-center rounded-lg border border-primary/35 bg-primary/10 text-primary shadow-md shadow-primary/10">
+            <Store size={25} />
           </div>
           <div>
             <h1 className="text-2xl font-bold text-foreground">ColmadoApp</h1>
-            <p className="flex items-center gap-1 text-sm text-muted-foreground"><Sparkles size={14} className="text-primary" /> Sistema de control inteligente</p>
+            <p className="flex items-center gap-1 text-sm text-muted-foreground"><Store size={14} className="text-primary" /> Control para colmados</p>
           </div>
         </div>
         <form onSubmit={submit} className="grid gap-4">

@@ -13,7 +13,7 @@ export function Alerts() {
   return (
     <>
       <PageHeader title="Alertas" eyebrow="Monitoreo automático" />
-      <Table rows={loading ? [] : data} columns={[
+      <Table loading={loading} rows={data} columns={[
         { key: 'type', label: 'Tipo', render: (row) => <Badge variant={row.type === 'OUT_OF_STOCK' ? 'danger' : 'violet'}><AlertTriangle size={12} />{row.type}</Badge> },
         { key: 'product', label: 'Producto', render: (row) => <span className="flex items-center gap-2"><PackageSearch size={15} className="text-primary" />{row.product?.name}</span> },
         { key: 'message', label: 'Mensaje' },

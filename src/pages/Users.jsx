@@ -36,7 +36,7 @@ export function Users() {
           </form>
         </Card>
         <div className="lg:col-span-2">
-          <Table rows={loading ? [] : data} columns={[
+          <Table loading={loading} rows={data} columns={[
             { key: 'name', label: 'Nombre', render: (row) => <span className="flex items-center gap-2"><UsersRound size={15} className="text-primary" />{row.name}</span> },
             { key: 'email', label: 'Correo' },
             { key: 'role', label: 'Rol', render: (row) => <Badge variant={row.role === 'ADMIN' ? 'violet' : 'default'}><Shield size={12} />{row.role}</Badge> },

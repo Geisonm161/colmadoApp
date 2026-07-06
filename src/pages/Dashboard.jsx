@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Boxes, CreditCard, Gauge, PackageX, ReceiptText, ShoppingCart, Zap } from 'lucide-react';
-import { Button, Card, PageHeader, StatCard, Table } from '../components/ui.jsx';
+import { Button, Card, LoadingState, PageHeader, StatCard, Table } from '../components/ui.jsx';
 import { useFetch } from '../hooks/useFetch.js';
 import { date, money } from '../utils/format.js';
 
 export function Dashboard() {
   const { data, loading, error } = useFetch('/reports/dashboard', []);
-  if (loading) return <p className="text-primary">Cargando dashboard...</p>;
+  if (loading) return <LoadingState label="Cargando dashboard..." />;
   if (error) return <p className="text-red-300">{error}</p>;
 
   const stats = [

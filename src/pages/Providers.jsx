@@ -28,7 +28,7 @@ export function Providers() {
           </form>
         </Card>
         <div className="lg:col-span-2">
-          <Table rows={loading ? [] : data} columns={[
+          <Table loading={loading} rows={data} columns={[
             { key: 'name', label: 'Nombre', render: (row) => <span className="flex items-center gap-2"><Building2 size={16} className="text-primary" />{row.name}</span> },
             { key: 'phone', label: 'Teléfono', render: (row) => <span className="flex items-center gap-2"><Phone size={15} />{row.phone}</span> },
             { key: 'address', label: 'Dirección', render: (row) => <span className="flex items-center gap-2"><MapPin size={15} />{row.address}</span> },

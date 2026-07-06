@@ -8,11 +8,17 @@ export function InventoryEntries() {
   const [products, setProducts] = useState([]);
   const [providers, setProviders] = useState([]);
   const [entries, setEntries] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({ productId: '', providerId: '', quantity: 1, costPrice: '', expirationDate: '' });
 
   async function load() {
-    const [p, pr, e] = await Promise.all([api('/products'), api('/providers'), api('/inventory/entries')]);
-    setProducts(p); setProviders(pr); setEntries(e);
+    setLoading(true);
+    try {
+      const [p, pr, e] = await Promise.all([api('/products'), api('/providers'), api('/inventory/entries')]);
+      setProducts(p); setProviders(pr); setEntries(e);
+    } finally {
+      setLoading(false);
+    }
   }
   useEffect(() => { load(); }, []);
 
@@ -35,7 +41,7 @@ export function InventoryEntries() {
           <Button><Truck size={16} /> Registrar</Button>
         </form>
       </Card>
-      <Table rows={entries} columns={[
+      <Table loading={loading} rows={entries} columns={[
         { key: 'entryDate', label: 'Fecha', render: (row) => date(row.entryDate) },
         { key: 'product', label: 'Producto', render: (row) => <span className="flex items-center gap-2"><PackagePlus size={15} className="text-primary" />{row.product?.name}</span> },
         { key: 'provider', label: 'Proveedor', render: (row) => row.provider?.name || '-' },
